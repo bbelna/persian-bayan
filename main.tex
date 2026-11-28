@@ -1,0 +1,62 @@
+% The Persian Bayan -- parallel Persian text and English translation
+% Compile:  latexmk -xelatex main.tex     (or run xelatex twice)
+\documentclass[11pt]{article}
+\usepackage{bayan}
+\usepackage{tikz}
+\usepackage[object=vectorian]{pgfornament}
+
+\newcommand\borderrule{0.8pt}   % line thickness
+\newcommand\bordergap{1.5mm}    % space between a flourish and the start of a line
+\newcommand\borderinset{1.2mm}  % how far the lines sit in from the outer edge of the flourishes
+
+\newcommand{\pageborder}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[inner sep=0pt,anchor=north west,xshift=1cm,yshift=-1cm] (nw) at (current page.north west)
+      {\pgfornament[width=2.5cm,color=yellow]{61}};
+    \node[inner sep=0pt,anchor=north east,xshift=-1cm,yshift=-1cm] (ne) at (current page.north east)
+      {\pgfornament[width=2.5cm,symmetry=v,color=yellow]{61}};
+    \node[inner sep=0pt,anchor=south west,xshift=1cm,yshift=1cm] (sw) at (current page.south west)
+      {\pgfornament[width=2.5cm,symmetry=h,color=yellow]{61}};
+    \node[inner sep=0pt,anchor=south east,xshift=-1cm,yshift=1cm] (se) at (current page.south east)
+      {\pgfornament[width=2.5cm,symmetry=c,color=yellow]{61}};
+    % lines between the flourishes
+    \draw[yellow,line width=\borderrule,line cap=round]
+      ([xshift=\bordergap,yshift=-\borderinset]nw.north east) -- ([xshift=-\bordergap,yshift=-\borderinset]ne.north west)
+      ([xshift=\bordergap,yshift=\borderinset]sw.south east) -- ([xshift=-\bordergap,yshift=\borderinset]se.south west)
+      ([xshift=\borderinset,yshift=-\bordergap]nw.south west) -- ([xshift=\borderinset,yshift=\bordergap]sw.north west)
+      ([xshift=-\borderinset,yshift=-\bordergap]ne.south east) -- ([xshift=-\borderinset,yshift=\bordergap]se.north east);
+  \end{tikzpicture}%
+}
+
+\begin{document}
+
+% ---- title page ----------------------------------------------------------
+\begin{titlepage}
+  \pagecolor{red!50!black}
+  \color{white}
+  \centering
+  \vspace*{50mm}
+  {\fontsize{32pt}{38pt}\foreignlanguage{persian}{بیان فارسی}\par}
+  \vspace{14mm}
+  {\fontsize{40pt}{46pt}\scshape The Persian Bayán\par}
+  \vspace{14mm}
+  {\Large The Báb\par}
+  \vspace{4mm}
+  {\large Translated to English by Brandon Belna\par}
+  \pageborder
+  \vfill
+\end{titlepage}
+
+\pagecolor{white}
+\color{black}
+
+% ---- front matter (full-width, English only) -----------------------------
+\section*{Preface}
+TODO
+
+% ---- text ----------------------------------------------------------------
+% One file per chapter, named by Vahid and chapter number.
+\input{chapters/v01c01}
+% \input{chapters/v01c02}
+
+\end{document}
